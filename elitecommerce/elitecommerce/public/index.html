@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EliteCommerce — Shop the Finest</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════════ AUTH PAGE -->
+<div id="auth-page" class="page active">
+  <div class="auth-bg">
+    <div class="auth-orb orb1"></div>
+    <div class="auth-orb orb2"></div>
+    <div class="auth-orb orb3"></div>
+  </div>
+  <div class="auth-container">
+    <div class="auth-brand">
+      <div class="brand-logo">Σ</div>
+      <h1 class="brand-name">ΣSigma Store</h1>
+      <p class="brand-tagline">Where Luxury Meets Convenience</p>
+    </div>
+    <div class="auth-card glass">
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-tab="login">Sign In</button>
+        <button class="auth-tab" data-tab="register">Create Account</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="login-form" class="auth-form active">
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="login-email" placeholder="you@example.com" required />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="login-password" placeholder="••••••••" required />
+        </div>
+        <button type="submit" class="btn-primary">Sign In →</button>
+        <div id="login-error" class="auth-error"></div>
+      </form>
+
+      <!-- Register Form -->
+      <form id="register-form" class="auth-form">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="reg-name" placeholder="Your Name" required />
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="reg-email" placeholder="you@example.com" required />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="reg-password" placeholder="Min. 6 characters" required />
+        </div>
+        <button type="submit" class="btn-primary">Create Account →</button>
+        <div id="register-error" class="auth-error"></div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════ STORE PAGE -->
+<div id="store-page" class="page">
+
+  <!-- HEADER -->
+  <header class="header" id="main-header">
+    <div class="header-top">
+      <div class="header-brand" onclick="navigateTo('home')">
+        <span class="brand-icon"></span>
+        <span class="brand-text">ΣSigma Store</span>
+      </div>
+      <div class="header-search">
+        <div class="search-wrapper">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="search-input" placeholder="Search for products, brands and more..." />
+          <button class="search-btn" onclick="doSearch()">Search</button>
+        </div>
+      </div>
+      <div class="header-actions">
+        <div class="action-item" onclick="toggleProfile()">
+          <div class="action-icon">👤</div>
+          <span class="action-label" id="user-name-display">Profile</span>
+        </div>
+        <div class="action-item cart-action" onclick="openCart()">
+          <div class="action-icon">🛒</div>
+          <span class="action-label">Cart</span>
+          <span class="cart-badge" id="cart-count">0</span>
+        </div>
+        <div class="action-item" onclick="logout()">
+          <div class="action-icon">🚪</div>
+          <span class="action-label">Logout</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Category Bar -->
+    <nav class="category-bar">
+      <div class="categories-wrapper" id="categories">
+        <button class="cat-btn active" data-cat="For You">✨ For You</button>
+        <button class="cat-btn" data-cat="Fashion">👗 Fashion</button>
+        <button class="cat-btn" data-cat="Mobiles">📱 Mobiles</button>
+        <button class="cat-btn" data-cat="Beauty">💄 Beauty</button>
+        <button class="cat-btn" data-cat="Electronics">💻 Electronics</button>
+        <button class="cat-btn" data-cat="Home">🏠 Home</button>
+        <button class="cat-btn" data-cat="Appliances">🧹 Appliances</button>
+        <button class="cat-btn" data-cat="Toys">🧸 Toys</button>
+        <button class="cat-btn" data-cat="Babies">👶 Babies</button>
+        <button class="cat-btn" data-cat="Food & Health">🥗 Food & Health</button>
+        <button class="cat-btn" data-cat="Auto Accessories">🚗 Auto Accessories</button>
+        <button class="cat-btn" data-cat="Sports & Fitness">⚽ Sports & Fitness</button>
+        <button class="cat-btn" data-cat="Books & Media">📚 Books & Media</button>
+        <button class="cat-btn" data-cat="Furniture">🛋️ Furniture</button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content" id="main-content">
+
+    <!-- Hero Slider -->
+    <section class="hero-section" id="hero-section">
+      <div class="hero-slider" id="hero-slider">
+        <div class="slide active" style="background: linear-gradient(135deg, #800020 0%, #1a1a4e 100%)">
+          <div class="slide-content">
+            <div class="slide-badge">Limited Time Offer</div>
+            <h2>iPhone 15 Pro Max</h2>
+            <p>Up to 10% OFF + Free AirPods Pro</p>
+            <div class="slide-price">Starting ₹1,34,900</div>
+            <button class="slide-btn" onclick="loadCategory('Mobiles')">Shop Now →</button>
+          </div>
+          <div class="slide-img">📱</div>
+        </div>
+        <div class="slide" style="background: linear-gradient(135deg, #1a1a4e 0%, #800020 100%)">
+          <div class="slide-content">
+            <div class="slide-badge">Mega Sale</div>
+            <h2>Fashion Week Deals</h2>
+            <p>Up to 50% OFF on Top Brands</p>
+            <div class="slide-price">Starting ₹499</div>
+            <button class="slide-btn" onclick="loadCategory('Fashion')">Explore →</button>
+          </div>
+          <div class="slide-img">👗</div>
+        </div>
+        <div class="slide" style="background: linear-gradient(135deg, #2d0a4e 0%, #800020 100%)">
+          <div class="slide-content">
+            <div class="slide-badge">Elite Collection</div>
+            <h2>Premium Electronics</h2>
+            <p>Sony, Apple, Samsung & More</p>
+            <div class="slide-price">Up to 30% OFF</div>
+            <button class="slide-btn" onclick="loadCategory('Electronics')">Discover →</button>
+          </div>
+          <div class="slide-img">💻</div>
+        </div>
+        <div class="slide" style="background: linear-gradient(135deg, #800020 0%, #2d0a4e 100%)">
+          <div class="slide-content">
+            <div class="slide-badge">Beauty Vault</div>
+            <h2>Luxury Beauty</h2>
+            <p>Skincare, Makeup & Hair Care</p>
+            <div class="slide-price">Starting ₹299</div>
+            <button class="slide-btn" onclick="loadCategory('Beauty')">Shop Beauty →</button>
+          </div>
+          <div class="slide-img">💄</div>
+        </div>
+      </div>
+      <div class="slider-dots" id="slider-dots"></div>
+      <button class="slider-nav prev" onclick="prevSlide()">‹</button>
+      <button class="slider-nav next" onclick="nextSlide()">›</button>
+    </section>
+
+    <!-- Dynamic Content Area -->
+    <div id="dynamic-content"></div>
+
+  </main>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ CART SIDEBAR -->
+<div class="cart-overlay" id="cart-overlay" onclick="closeCart()"></div>
+<div class="cart-sidebar" id="cart-sidebar">
+  <div class="cart-header">
+    <h2>🛒 Your Cart</h2>
+    <button class="cart-close" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cart-items"></div>
+  <div class="cart-footer">
+    <div class="cart-total">
+      <span>Total:</span>
+      <span id="cart-total-price">₹0</span>
+    </div>
+    <button class="btn-primary checkout-btn" onclick="openCheckout()">Proceed to Checkout →</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════ PRODUCT DETAIL MODAL -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeModal()"></div>
+<div class="product-modal" id="product-modal">
+  <button class="modal-close" onclick="closeModal()">✕</button>
+  <div class="modal-content" id="modal-content"></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ CHECKOUT MODAL -->
+<div class="checkout-modal" id="checkout-modal">
+  <div class="checkout-container glass">
+    <button class="modal-close" onclick="closeCheckout()">✕</button>
+    <h2>🏠 Checkout</h2>
+    <form id="checkout-form">
+      <div class="form-group">
+        <label>Delivery Address</label>
+        <textarea id="checkout-address" placeholder="Enter full delivery address..." rows="3" required></textarea>
+      </div>
+      <div class="form-group">
+        <label>Payment Method</label>
+        <select id="payment-method">
+          <option>UPI</option>
+          <option>Credit/Debit Card</option>
+          <option>Net Banking</option>
+          <option>Cash on Delivery</option>
+          <option>EMI</option>
+        </select>
+      </div>
+      <div class="checkout-summary" id="checkout-summary"></div>
+      <button type="submit" class="btn-primary">Place Order ✓</button>
+    </form>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ PROFILE PANEL -->
+<div class="profile-panel glass" id="profile-panel">
+  <div class="profile-header">
+    <div class="profile-avatar">👤</div>
+    <div>
+      <div class="profile-name" id="profile-name-text"></div>
+      <div class="profile-email" id="profile-email-text"></div>
+    </div>
+  </div>
+  <div class="profile-menu">
+    <button onclick="showOrders()">📦 My Orders</button>
+    <button onclick="closeProfile(); logout()">🚪 Logout</button>
+  </div>
+  <div id="orders-list" class="orders-list"></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════ SUCCESS TOAST -->
+<div class="toast" id="toast"></div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
